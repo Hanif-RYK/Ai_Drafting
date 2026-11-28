@@ -2133,6 +2133,19 @@ function setMembers(list) {
 $("#signOutBtn").addEventListener("click", () => teamApi.signOut());
 $("#teamSignOut").addEventListener("click", () => teamApi.signOut());
 
+/* Team (admin) has four parts: Admin, AI key, Invite members and Team; one is shown at a time. */
+const TEAM_SUBS = ["admin", "aikey", "invite", "members"];
+let teamSub = "admin";
+try { if (TEAM_SUBS.includes(localStorage.getItem("ad_teamsub"))) teamSub = localStorage.getItem("ad_teamsub"); } catch (e) {}
+function showTeamSub(k) {
+  teamSub = TEAM_SUBS.includes(k) ? k : "admin";
+  $$("[data-tsub]").forEach(b => { const on = b.dataset.tsub === teamSub; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+  $$("[data-tpane]").forEach(p => { p.hidden = p.dataset.tpane !== teamSub; });
+  try { localStorage.setItem("ad_teamsub", teamSub); } catch (e) {}
+}
+$$("[data-tsub]").forEach(b => b.addEventListener("click", () => showTeamSub(b.dataset.tsub)));
+showTeamSub(teamSub);
+
 async function renderTeam() {
   const isAdmin = ctx.profile.role === "admin";
   $("#teamName").textContent = ctx.team.name;
@@ -2144,6 +2157,9 @@ async function renderTeam() {
   try {
     const list = await teamApi.members();
     setMembers(list);
+    const admins = list.filter(m => m.role === "admin");
+    $("#adminList").innerHTML = admins.map(m => `<div class="item"><div><h4>${esc(m.full_name || m.email)}${m.id === uid ? " (you)" : ""}</h4>
+        <div class="meta">${m.designation ? esc(m.designation) + " · " : ""}${esc(m.email)}</div></div></div>`).join("");
     $("#memberList").innerHTML = list.map(m => `<div class="item"><div><h4>${esc(m.full_name || m.email)}${m.id === uid ? " (you)" : ""}</h4>
         <div class="meta"><span class="chip">${esc(ROLE_LABEL[m.role] || m.role)}</span>${m.designation ? esc(m.designation) + " · " : ""}${esc(m.email)}</div></div>
       ${isAdmin && m.id !== uid ? `<div class="row"><button class="btn plain" data-role="${m.id}" data-to="${m.role === "admin" ? "member" : "admin"}">${m.role === "admin" ? "Make member" : "Make admin"}</button><button class="btn danger" data-remove="${m.id}">Remove</button></div>` : ""}</div>`).join("");
