@@ -330,3 +330,10 @@ select.mini-select{width:auto;max-width:230px;font-size:12.5px;padding:5px 8px}
 .newcourt[open] summary{margin-bottom:10px}
 .invitenote{border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:13px}
 .invlink{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+
+/* Team (admin): Admin · AI key · Invite members · Team, shown one at a time */
+.subtabs{gap:0;border-bottom:1px solid var(--line);margin:0 0 14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs .tab{flex:none;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 14px;font-weight:600;color:var(--muted)}
+.subtabs .tab.on{background:none;color:var(--accent);border-bottom-color:var(--accent)}
+.tpane{max-width:760px}

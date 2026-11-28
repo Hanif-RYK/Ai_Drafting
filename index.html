@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
 <!-- ?v= forces browsers to fetch fresh files after a deploy. Change it whenever the CSS / JS change. -->
-<link rel="stylesheet" href="styles.css?v=2026112902">
+<link rel="stylesheet" href="styles.css?v=2026112903">
 <script defer src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 </head>
 <body>
@@ -372,16 +372,35 @@
       </div>
     </section>
 
-    <!-- TEAM -->
+    <!-- TEAM (admin): Admin · AI key · Invite members · Team -->
     <section id="teamView" hidden>
       <p class="ur lead" lang="ur" dir="rtl">ٹیم کے تمام لوگ ایک ہی کیس (History) دیکھتے ہیں اور ایپ ایڈمن کی ترتیبات، نمونوں اور اصولوں کے مطابق ڈرافٹ بناتی ہے۔ یہ ترتیبات صرف ایڈمن کو نظر آتی ہیں؛ ممبر کو صرف Quick words اور Account۔</p>
-      <div class="cols">
-        <div class="stack">
+
+      <div class="tabs subtabs" role="tablist" aria-label="Team">
+        <button class="tab" role="tab" data-tsub="admin" type="button">Admin</button>
+        <button class="tab" role="tab" data-tsub="aikey" type="button">AI key</button>
+        <button class="tab" role="tab" data-tsub="invite" type="button">Invite members</button>
+        <button class="tab" role="tab" data-tsub="members" type="button">Team</button>
+      </div>
+      <div class="stack tpane" data-tpane="admin" hidden>
           <div class="card stack">
-            <div class="row" style="justify-content:space-between"><strong id="teamName"></strong><span class="chip" id="teamRole"></span></div>
-            <p class="ur" lang="ur" dir="rtl">ٹیم کے ممبر۔ ایڈمن کسی کو ایڈمن بنا سکتا ہے یا ٹیم سے نکال سکتا ہے۔</p>
-            <div class="list" id="memberList"></div>
+            <strong>Admins</strong>
+            <div class="list" id="adminList"></div>
+            <p class="ur" lang="ur" dir="rtl">ایڈمن ٹیم کا انتظام کرتا ہے: عدالت کی ترتیبات، Samples، Rules، AI key، ممبروں کو دعوت دینا اور نکالنا۔ کسی اور کو ایڈمن بنانا ہو تو "Team" میں اس کے نام کے سامنے Make admin دبائیں۔ ٹیم میں کم از کم ایک ایڈمن ہونا ضروری ہے۔</p>
           </div>
+          <div class="card stack" id="renameCard" hidden>
+            <strong>Team name</strong>
+            <label>Name<input id="teamRename"></label>
+            <p class="ur" lang="ur" dir="rtl">ٹیم (عدالت) کا نام؛ صرف ایڈمن بدل سکتا ہے۔</p>
+            <div class="row"><button class="btn plain" id="teamRenameBtn">Rename</button><span class="status" id="teamRenameStatus"></span></div>
+          </div>
+          <div class="card stack">
+            <strong>AI usage this month</strong>
+            <p class="note" id="usageLine" style="margin:0">Loading...</p>
+            <p class="ur" lang="ur" dir="rtl">اس مہینے AI کتنی دفعہ استعمال ہوا اور کون سا ماڈل چل رہا ہے۔</p>
+          </div>
+      </div>
+      <div class="stack tpane" data-tpane="aikey" hidden>
           <div class="card stack" id="aiKeyCard" hidden>
             <strong>AI key</strong>
             <p class="note" id="aiKeyInfo" style="margin:0">Loading...</p>
@@ -394,6 +413,8 @@
             <p class="ur" lang="ur" dir="rtl" id="akKeyHelp"></p>
             <div class="row"><button class="btn" id="akSave" type="button">Check and save key</button><button class="btn plain" id="akTest" type="button">Test saved key</button><span class="status" id="akStatus" role="status"></span></div>
           </div>
+      </div>
+      <div class="stack tpane" data-tpane="invite" hidden>
           <div class="card stack" id="inviteCard" hidden>
             <strong>Invite a member</strong>
             <p class="ur" lang="ur" dir="rtl">نئے ممبر کی وہ ای میل لکھیں جس سے وہ رجسٹر یا لاگ اِن کرے گا، پھر Send invitation دبائیں۔ اس کے بعد Copy link یا Share سے دعوت کا لنک WhatsApp وغیرہ پر بھیج دیں: لنک کھولنے پر اکاؤنٹ بنانے کا صفحہ کھلتا ہے جس میں ای میل پہلے سے لکھی ہوتی ہے، اور اکاؤنٹ بنتے ہی دعوت سامنے ہوتی ہے (Accept)۔ دعوت صرف اسی ای میل پر چلتی ہے۔ Admin کو ٹیم کے انتظام کا اختیار ہوتا ہے، Member صرف کام کرتا ہے۔</p>
@@ -404,20 +425,13 @@
             <div class="row"><button class="btn" id="invSend">Send invitation</button><span class="status" id="invStatus"></span></div>
             <div class="list" id="inviteList"></div>
           </div>
-        </div>
-        <div class="stack">
-          <div class="card stack" id="renameCard" hidden>
-            <strong>Team name</strong>
-            <label>Name<input id="teamRename"></label>
-            <p class="ur" lang="ur" dir="rtl">ٹیم (عدالت) کا نام؛ صرف ایڈمن بدل سکتا ہے۔</p>
-            <div class="row"><button class="btn plain" id="teamRenameBtn">Rename</button><span class="status" id="teamRenameStatus"></span></div>
-          </div>
+      </div>
+      <div class="stack tpane" data-tpane="members" hidden>
           <div class="card stack">
-            <strong>AI usage this month</strong>
-            <p class="note" id="usageLine" style="margin:0">Loading...</p>
-            <p class="ur" lang="ur" dir="rtl">اس مہینے AI کتنی دفعہ استعمال ہوا اور کون سا ماڈل چل رہا ہے۔</p>
+            <div class="row" style="justify-content:space-between"><strong id="teamName"></strong><span class="chip" id="teamRole"></span></div>
+            <p class="ur" lang="ur" dir="rtl">ٹیم کے ممبر۔ ایڈمن کسی کو ایڈمن بنا سکتا ہے یا ٹیم سے نکال سکتا ہے۔</p>
+            <div class="list" id="memberList"></div>
           </div>
-        </div>
       </div>
     </section>
 
@@ -470,6 +484,6 @@ setTimeout(function () {
   if (!shown) document.getElementById("bootFail").hidden = false;
 }, 12000);
 </script>
-<script type="module" src="js/main.js?v=2026112902"></script>
+<script type="module" src="js/main.js?v=2026112903"></script>
 </body>
 </html>

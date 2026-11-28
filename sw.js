@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-drafting-v13';
+const CACHE_NAME = 'ai-drafting-v14';
 
 const APP_SHELL = [
   './',
